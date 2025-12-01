@@ -1,0 +1,7 @@
+Scenario,Key Parameters Detected,Evaluation / Escalation Level,System Action
+Mild Academic Stress,"• Recent high study hours• Reduced sleep (1–2 nights)• Stress words (“exams,” “pressure”)",Low Risk,"Chatbot suggests quick coping tip (breathing, study breaks) + shares psychoeducational video."
+Persistent Stress Pattern,• Consistent poor sleep (≥3 days)• Activity drop• Repeated stress signals in transcripts,Medium Risk,Chatbot nudges: “Would you like to book a counsellor session?” → Backend stores booking request.
+Isolation / Social Withdrawal,"• Low peer interaction• Keywords: “lonely,” “nobody,” “isolated”• Decline in activity levels",Medium Risk,AI suggests peer support resource hub + recommends connecting with campus support.
+Severe Emotional Distress,"• Keywords: “hopeless,” “depressed,” “can’t go on”• Sudden drop in multiple health metrics• Negative sentiment from audio transcription",High Risk,Immediate alert escalation:1. Emergency hotline suggestion2. Push notification to counsellor/admin dashboard.
+Burnout / Fatigue,"• Chronic poor sleep• Activity irregularities• Keywords: “tired,” “done with everything”",Medium–High Risk,Personalized chatbot flow → Rest scheduling tips + confidential booking suggestion.
+Positive Recovery Trend,"• Sleep/activity stabilizing• Positive language in transcripts (“better,” “ok,” “relaxed”)",Low Risk (Recovery),Chatbot reinforces positive behavior → congratulates progress + shares motivational content.

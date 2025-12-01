@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian Angel - ADK Web Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .chat-container {
+            width: 900px;
+            height: 700px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .status-bar {
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4CAF50;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #fafafa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .message.user .message-avatar {
+            background: #2196F3;
+        }
+        
+        .message.agent .message-avatar {
+            background: #9C27B0;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        
+        .message.user .message-content {
+            background: #2196F3;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.agent .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 5px;
+        }
+        
+        .alert-message {
+            background: #fff3cd !important;
+            border: 1px solid #ffeaa7 !important;
+            color: #856404 !important;
+        }
+        
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+        
+        .message-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            transition: border-color 0.3s;
+            max-height: 100px;
+            min-height: 44px;
+        }
+        
+        .message-input:focus {
+            border-color: #2196F3;
+        }
+        
+        .send-button {
+            padding: 12px 20px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+            min-width: 80px;
+        }
+        
+        .send-button:hover:not(:disabled) {
+            background: #1976D2;
+        }
+        
+        .send-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #999;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .quick-action {
+            padding: 8px 16px;
+            background: #f1f3f4;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .quick-action:hover {
+            background: #e8f0fe;
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="header">
+            <h1>🧠 Guardian Angel</h1>
+            <p>AI-Powered Mental Health Assistant</p>
+        </div>
+        
+        <div class="status-bar">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Agent Online</span>
+            </div>
+            <div>
+                <span>Vector DB: Connected | Health Records: 3,679 | Features: Crisis Detection, Health Analysis</span>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message agent">
+                <div class="message-avatar">GA</div>
+                <div>
+                    <div class="message-content">
+                        Hello! I'm Guardian Angel, your AI mental health assistant. I'm here to provide support for stress, anxiety, mood tracking, and general wellness guidance. How can I help you today?
+                    </div>
+                    <div class="message-time" id="welcomeTime"></div>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <div class="quick-action" onclick="sendQuickMessage('I\'m feeling stressed today')">😰 Feeling Stressed</div>
+                <div class="quick-action" onclick="sendQuickMessage('Can you help me with anxiety?')">😟 Need Anxiety Help</div>
+                <div class="quick-action" onclick="sendQuickMessage('I want to track my mood')">📊 Mood Tracking</div>
+                <div class="quick-action" onclick="sendQuickMessage('Tell me about wellness tips')">💡 Wellness Tips</div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="message-avatar" style="background: #9C27B0;">GA</div>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <span style="font-size: 12px; color: #666;">Guardian Angel is thinking...</span>
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <div class="input-wrapper">
+                <textarea 
+                    class="message-input" 
+                    id="messageInput" 
+                    placeholder="Type your message here... (Press Enter to send, Shift+Enter for new line)"
+                    rows="1"
+                ></textarea>
+            </div>
+            <button class="send-button" id="sendButton" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const typingIndicator = document.getElementById('typingIndicator');
+        
+        // Set welcome message time
+        document.getElementById('welcomeTime').textContent = formatTime(new Date());
+        
+        let messageCount = 0;
+        const userId = 'web_user_' + Date.now();
+        
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        function autoResize() {
+            messageInput.style.height = 'auto';
+            messageInput.style.height = Math.min(messageInput.scrollHeight, 100) + 'px';
+        }
+        
+        messageInput.addEventListener('input', autoResize);
+        messageInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        function addMessage(content, isUser = false, isAlert = false) {
+            messageCount++;
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + (isUser ? 'user' : 'agent');
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = isUser ? 'U' : 'GA';
+            
+            const contentWrapper = document.createElement('div');
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content' + (isAlert ? ' alert-message' : '');
+            messageContent.innerHTML = content.replace(/\n/g, '<br>');
+            
+            const messageTime = document.createElement('div');
+            messageTime.className = 'message-time';
+            messageTime.textContent = formatTime(new Date());
+            
+            contentWrapper.appendChild(messageContent);
+            contentWrapper.appendChild(messageTime);
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentWrapper);
+            
+            // Insert before typing indicator
+            chatMessages.insertBefore(messageDiv, typingIndicator);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            return messageDiv;
+        }
+        
+        function showTyping() {
+            typingIndicator.style.display = 'flex';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function hideTyping() {
+            typingIndicator.style.display = 'none';
+        }
+        
+        function sendQuickMessage(message) {
+            messageInput.value = message;
+            sendMessage();
+        }
+        
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, true);
+            messageInput.value = '';
+            autoResize();
+            
+            // Disable send button and show typing
+            sendButton.disabled = true;
+            sendButton.textContent = 'Sending...';
+            showTyping();
+            
+            try {
+                const response = await fetch('/api/adk/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        user_id: userId
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Add agent response
+                    setTimeout(() => {
+                        hideTyping();
+                        addMessage(data.response || 'I received your message and am here to help.');
+                        
+                        // Show any alerts
+                        if (data.alerts && data.alerts.length > 0) {
+                            setTimeout(() => {
+                                addMessage('⚠️ Alert: ' + data.alerts[0].message, false, true);
+                            }, 500);
+                        }
+                        
+                        // Show health context if available
+                        if (data.health_context && data.health_context.recent_metrics) {
+                            setTimeout(() => {
+                                addMessage('📊 I notice from your health data: ' + 
+                                    (data.health_context.insights || 'Your wellness patterns look stable.'), false);
+                            }, 1000);
+                        }
+                    }, 1000 + Math.random() * 1000); // Simulate thinking time
+                } else {
+                    hideTyping();
+                    addMessage('Sorry, I encountered an error. Please try again. (Error: ' + response.status + ')', false, true);
+                }
+            } catch (error) {
+                hideTyping();
+                addMessage('Connection error. Please check if the server is running on port 8001.', false, true);
+                console.error('Chat error:', error);
+            } finally {
+                sendButton.disabled = false;
+                sendButton.textContent = 'Send';
+            }
+        }
+        
+        // Welcome animation
+        setTimeout(() => {
+            const quickActions = document.querySelector('.quick-actions');
+            quickActions.style.opacity = '0';
+            quickActions.style.transform = 'translateY(20px)';
+            quickActions.style.transition = 'all 0.5s ease';
+            
+            setTimeout(() => {
+                quickActions.style.opacity = '1';
+                quickActions.style.transform = 'translateY(0)';
+            }, 100);
+        }, 500);
+    </script>
+</body>
+</html>
