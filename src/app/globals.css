@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 96%; /* Off-white #F5F5F5 */
+    --foreground: 208 20% 25%; /* Dark Slate Blue for text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 208 20% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 208 20% 25%;
+
+    --primary: 208 44% 61%; /* Soft blue #6C9BCF */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 173 40% 76%; /* Light teal #AAD8D3 */
+    --secondary-foreground: 173 30% 30%; /* Darker teal */
+
+    --muted: 0 0% 90%; /* Slightly darker than background for muted elements */
+    --muted-foreground: 208 15% 45%; /* Muted slate blue */
+
+    --accent: 27 100% 86%; /* Light orange #FFD3B5 */
+    --accent-foreground: 27 50% 40%; /* Darker muted orange */
+    
+    --destructive: 0 72% 51%; /* Adjusted for better visibility on light theme */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 93%; /* Slightly off-white for inputs */
+    --ring: 208 44% 55%; /* Primary color for rings */
+
+    --chart-1: 208 44% 61%; /* Primary */
+    --chart-2: 173 40% 76%; /* Secondary */
+    --chart-3: 27 100% 86%; /* Accent */
+    --chart-4: 208 44% 75%; /* Lighter Primary */
+    --chart-5: 173 40% 85%; /* Lighter Secondary */
+    
+    --radius: 0.5rem;
+
+    /* Sidebar specific theme */
+    --sidebar-background: 0 0% 100%; /* White sidebar */
+    --sidebar-foreground: 208 20% 35%; /* Dark slate blue text */
+    --sidebar-primary: 208 44% 61%; /* Primary color for active/hover items */
+    --sidebar-primary-foreground: 0 0% 100%; /* White text on primary */
+    --sidebar-accent: 0 0% 94%; /* Very light gray for hover background */
+    --sidebar-accent-foreground: 208 44% 61%; /* Primary color for text on hover */
+    --sidebar-border: 0 0% 90%; 
+    --sidebar-ring: 208 44% 55%;
+  }
+
+  .dark {
+    /* Keeping dark theme defaults for now, can be adjusted if needed */
+    --background: 208 20% 12%;
+    --foreground: 0 0% 96%;
+
+    --card: 208 20% 12%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 208 20% 12%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 208 44% 61%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 173 40% 70%; 
+    --secondary-foreground: 173 30% 20%;
+
+    --muted: 208 10% 20%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 27 100% 80%;
+    --accent-foreground: 27 50% 30%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 208 10% 25%;
+    --input: 208 10% 25%;
+    --ring: 208 44% 55%;
+
+    --chart-1: 208 44% 61%;
+    --chart-2: 173 40% 70%;
+    --chart-3: 27 100% 80%;
+    --chart-4: 208 44% 50%;
+    --chart-5: 173 40% 60%;
+
+    --sidebar-background: 208 20% 10%; 
+    --sidebar-foreground: 0 0% 94%;
+    --sidebar-primary: 208 44% 61%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 208 15% 18%;
+    --sidebar-accent-foreground: 208 44% 61%;
+    --sidebar-border: 208 10% 25%;
+    --sidebar-ring: 208 44% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
