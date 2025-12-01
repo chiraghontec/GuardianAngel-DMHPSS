@@ -1,426 +1,455 @@
-# 🛡️ GuardianAngel - DMHPSS
+# 📱 GuardianAngel Mobile App
 
-## Digital Mental Health and Psychological Support System for Students in Higher Education
-
-[![SIH 2025](https://img.shields.io/badge/SIH-2025-blue.svg)](https://www.sih.gov.in/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://python.org)
-[![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB.svg)](https://reactnative.dev)
-[![Next.js](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org)
+<div align="center">
+  <img src="docs/screenshots/mobile-home.png" alt="Mobile Home Screen" width="300"/>
+  
+  **React Native + Expo + TypeScript**
+  
+  A mobile-first application for the Digital Mental Health and Psychological Support System
+</div>
 
 ---
 
 ## 📋 Table of Contents
 
-- [Overview](#-overview)
-- [Problem Statement](#-problem-statement)
-- [Solution](#-solution)
-- [Architecture](#-architecture)
-- [Technology Stack](#-technology-stack)
-- [Features](#-features)
-- [Repository Structure](#-repository-structure)
-- [Getting Started](#-getting-started)
-- [API Documentation](#-api-documentation)
-- [Screenshots](#-screenshots)
-- [Team](#-team)
-- [License](#-license)
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Setup & Installation](#setup--installation)
+- [Environment Configuration](#environment-configuration)
+- [Running the Application](#running-the-application)
+- [Screens](#screens)
+- [Services](#services)
+- [Audio Recording Feature](#audio-recording-feature)
+- [API Integration](#api-integration)
+- [Screenshots](#screenshots)
 
 ---
 
 ## 🎯 Overview
 
-**GuardianAngel** is a comprehensive Digital Mental Health and Psychological Support System designed specifically for students in higher education institutions. The platform leverages AI-powered early detection and intervention mechanisms to address rising mental health challenges including stress, anxiety, bullying, and burnout among college students.
+The GuardianAngel Mobile App is a React Native application built with Expo that provides:
 
-### Key Objectives
-
-1. **Early Detection**: AI-powered analysis of audio conversations and health data to identify potential mental health concerns
-2. **Real-time Intervention**: Immediate alerts and recommendations when concerning patterns are detected
-3. **Stigma-free Support**: Anonymous, accessible mental health support through mobile and web platforms
-4. **Institutional Integration**: Dashboards and reports for counselors, parents, and administrators
-
----
-
-## 🔴 Problem Statement
-
-Mental health challenges among students in higher education are at an all-time high:
-
-- **📈 Rising Issues**: Stress, anxiety, depression, bullying, and academic burnout
-- **🚫 Lack of Intervention**: No structured, stigma-free mental health support in most colleges
-- **⏰ Late Detection**: Mental health issues often go unnoticed until they become severe
-- **🔒 Privacy Concerns**: Students hesitate to seek help due to stigma and privacy fears
-
----
-
-## ✅ Solution
-
-GuardianAngel provides a multi-layered approach to student mental health:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    GUARDIAN ANGEL ECOSYSTEM                      │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  📱 Mobile App          🌐 Web Dashboard         🤖 AI Agent     │
-│  ─────────────          ───────────────          ──────────      │
-│  • Audio Recording      • Admin Dashboard        • Google ADK    │
-│  • Health Tracking      • Incident Reports       • NLP Analysis  │
-│  • Real-time Alerts     • Student Analytics      • Trigger Word  │
-│  • Chat Support         • Counselor Portal         Detection     │
-│                                                                  │
-├─────────────────────────────────────────────────────────────────┤
-│                         BACKEND SERVICES                         │
-│  ─────────────────────────────────────────────────────────────  │
-│  Django API (Port 8000)  │  Flask Audio API (Port 5001)         │
-│  • RESTful Endpoints     │  • Audio Processing                   │
-│  • ADK Agent Integration │  • Speech-to-Text                     │
-│  • Data Management       │  • Bullying Detection                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🏗️ Architecture
-
-### System Architecture Diagram
-
-```
-                                    ┌──────────────────┐
-                                    │   Firebase Auth  │
-                                    │   & Firestore    │
-                                    └────────┬─────────┘
-                                             │
-┌─────────────┐    ┌─────────────┐    ┌─────┴─────┐    ┌─────────────┐
-│   Mobile    │───▶│   Django    │───▶│  Pinecone │◀───│  Google ADK │
-│    App      │    │   Backend   │    │  Vector   │    │  AI Agent   │
-│  (Expo/RN)  │    │  (Port 8000)│    │    DB     │    │             │
-└─────────────┘    └──────┬──────┘    └───────────┘    └─────────────┘
-                          │
-┌─────────────┐    ┌──────┴──────┐
-│    Web      │───▶│   Flask     │
-│  Frontend   │    │  Audio API  │
-│  (Next.js)  │    │ (Port 5001) │
-└─────────────┘    └─────────────┘
-```
-
-### Data Flow
-
-1. **Audio Capture** → Mobile app records audio when trigger words detected
-2. **Transcription** → Audio converted to text using Google Speech Recognition
-3. **Analysis** → AI agent analyzes text for bullying/mental health indicators
-4. **Vectorization** → Data stored in Pinecone for pattern detection
-5. **Alert Generation** → Real-time alerts sent to relevant stakeholders
-6. **Report Generation** → Comprehensive incident reports for follow-up
-
----
-
-## 🛠️ Technology Stack
-
-### Backend
-
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| **Python** | Primary backend language | 3.12+ |
-| **Django** | Web framework | 5.x |
-| **Django-Ninja** | Fast API endpoints | Latest |
-| **Flask** | Audio processing microservice | 3.x |
-| **Google ADK** | AI Agent Development Kit | 1.19.0 |
-| **SpeechRecognition** | Audio transcription | 3.14+ |
-| **Pydub** | Audio format conversion | 0.25+ |
-| **FFmpeg** | Media processing | 8.x |
-
-### Frontend - Web
-
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| **Next.js** | React framework | 15.2.3 |
-| **TypeScript** | Type-safe JavaScript | 5.x |
-| **Tailwind CSS** | Utility-first CSS | 3.x |
-| **Shadcn/UI** | Component library | Latest |
-| **Firebase** | Authentication | 11.x |
-
-### Frontend - Mobile
-
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| **React Native** | Mobile framework | 0.81.5 |
-| **Expo** | Development platform | SDK 53 |
-| **TypeScript** | Type-safe JavaScript | 5.x |
-| **Expo AV** | Audio recording | Latest |
-
-### Data & AI
-
-| Technology | Purpose |
-|------------|---------|
-| **Pinecone** | Vector database for embeddings |
-| **Firebase/Firestore** | Structured data storage |
-| **Google Gemini** | LLM for analysis |
-| **Google ADK** | Agent orchestration |
+- **Audio Recording & Analysis** for real-time bullying detection
+- **Health Data Monitoring** with smartwatch integration
+- **Mood Tracking** for mental wellness assessment
+- **Emergency Support** with quick access to help resources
+- **Offline Capability** for essential features
 
 ---
 
 ## ✨ Features
 
-### 🎤 Audio Analysis & Bullying Detection
+### 🎙️ Audio Recording & Analysis
+- **Real-time recording** with voice activity detection
+- **Trigger word detection** for bullying phrases
+- **Sentiment analysis** of transcribed conversations
+- **Automatic incident alerts** when harmful content detected
+- **Secure audio upload** to backend for analysis
 
-- Real-time audio recording with trigger word detection
-- Speech-to-text transcription using Google Speech Recognition
-- AI-powered sentiment and bullying analysis
-- Automatic incident report generation
+### 📊 Health Monitoring
+- **Samsung Health integration** for wearable data
+- **Sleep pattern tracking**
+- **Heart rate monitoring**
+- **Stress level indicators**
+- **Activity tracking**
 
-### 📊 Health Data Integration
+### 😊 Mood Tracking
+- **Daily mood check-ins**
+- **Mood history visualization**
+- **Trend analysis over time**
+- **Personalized insights**
 
-- Samsung Health CSV data import and analysis
-- Mental health pattern detection from biometric data
-- Sleep, heart rate, and activity correlation
-- Anomaly detection for early intervention
+### 🆘 Emergency Support
+- **One-tap emergency contact**
+- **Crisis helpline quick dial**
+- **Location sharing** (with consent)
+- **Panic button feature**
 
-### 💬 AI Chat Support
-
-- Google ADK-powered conversational AI
-- Mental health-focused responses
-- Resource recommendations
-- Crisis intervention protocols
-
-### 📈 Dashboard & Analytics
-
-- Real-time incident monitoring
-- Student wellness trends
-- Institutional analytics
-- Counselor workload management
-
-### 🔔 Alert System
-
-- Multi-tier severity levels (Low, Medium, High, Critical)
-- Push notifications to relevant stakeholders
-- Escalation protocols for emergencies
-- Anonymous reporting options
+### 🏠 Dashboard
+- **Wellness score overview**
+- **Recent activity summary**
+- **Quick action buttons**
+- **Notification center**
 
 ---
 
-## 📁 Repository Structure
+## 🛠️ Tech Stack
 
-This repository is organized into multiple branches for different components:
-
-```
-GuardianAngel-DMHPSS/
-│
-├── main                    # Backend (Django + Flask) + Documentation
-│   ├── backend/
-│   │   ├── api/           # Django API endpoints
-│   │   ├── ai_agent/      # Google ADK agent
-│   │   ├── audio_api.py   # Flask audio service
-│   │   └── ...
-│   ├── docs/              # Documentation
-│   └── README.md          # This file
-│
-├── web-frontend           # Next.js Web Application
-│   ├── src/
-│   │   ├── app/          # Next.js app router
-│   │   ├── components/   # React components
-│   │   └── lib/          # Utilities
-│   └── README.md         # Web-specific docs
-│
-└── mobile-app             # React Native Mobile App
-    ├── src/
-    │   ├── screens/      # App screens
-    │   ├── services/     # API services
-    │   └── components/   # RN components
-    └── README.md         # Mobile-specific docs
-```
-
-### Branch Overview
-
-| Branch | Description | Status |
-|--------|-------------|--------|
-| `main` | Backend services + Documentation | ✅ Active |
-| `web-frontend` | Next.js web application | ✅ Active |
-| `mobile-app` | React Native mobile app | ✅ Active |
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **React Native** | 0.81.5 | Cross-platform mobile framework |
+| **Expo** | ~53.0.0 | Development platform |
+| **TypeScript** | 5.x | Type safety |
+| **Expo AV** | ~15.1.2 | Audio recording |
+| **Expo Router** | ~5.1.0 | Navigation |
+| **Axios** | 1.9.0 | HTTP client |
+| **React Native Safe Area** | 7.1.0 | Safe area handling |
 
 ---
 
-## 🚀 Getting Started
+## 📁 Project Structure
+
+```
+GuardianAngel-Mobile/
+├── App.tsx                 # Main application entry
+├── index.ts                # App registration
+├── app.json                # Expo configuration
+├── package.json            # Dependencies
+├── tsconfig.json           # TypeScript config
+│
+├── assets/                 # Static assets
+│   ├── icon.png            # App icon
+│   ├── splash-icon.png     # Splash screen icon
+│   └── adaptive-icon.png   # Android adaptive icon
+│
+└── src/
+    ├── components/         # Reusable components
+    │   └── (shared UI components)
+    │
+    ├── config/             # Configuration files
+    │   └── index.ts        # API URLs & settings
+    │
+    ├── screens/            # Application screens
+    │   ├── HomeScreen.tsx              # Main dashboard
+    │   ├── AudioRecordingScreen.tsx    # Recording & analysis
+    │   ├── HealthDashboardScreen.tsx   # Health metrics
+    │   ├── MoodTrackingScreen.tsx      # Mood journal
+    │   └── SettingsScreen.tsx          # App settings
+    │
+    ├── services/           # API & business logic
+    │   ├── apiService.ts   # Backend API calls
+    │   ├── audioService.ts # Audio handling
+    │   ├── healthService.ts# Health data
+    │   └── storageService.ts# Local storage
+    │
+    └── types/              # TypeScript definitions
+        └── index.ts        # Type exports
+```
+
+---
+
+## 🚀 Setup & Installation
 
 ### Prerequisites
 
-- Python 3.12+
-- Node.js 20.x+
-- FFmpeg (for audio processing)
-- Git
+- **Node.js** 20.x or higher (required for React Native 0.81.5)
+- **npm** or **yarn**
+- **Expo CLI** (optional, can use npx)
+- **Expo Go** app on your mobile device
 
-### Quick Start
-
-#### 1. Clone the Repository
+### Installation Steps
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/chiraghontec/GuardianAngel-DMHPSS.git
 cd GuardianAngel-DMHPSS
-```
 
-#### 2. Backend Setup
-
-```bash
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Start Django server
-python manage.py runserver 0.0.0.0:8000
-
-# In another terminal, start Flask audio API
-python audio_api.py
-```
-
-#### 3. Web Frontend Setup
-
-```bash
-# Switch to web branch
-git checkout web-frontend
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-
-#### 4. Mobile App Setup
-
-```bash
-# Switch to mobile branch
+# 2. Switch to mobile-app branch
 git checkout mobile-app
 
-# Install dependencies
+# 3. Install dependencies
 npm install
 
-# Start Expo
+# 4. Configure environment (see below)
+# Edit src/config/index.ts with your backend IP
+
+# 5. Start the development server
 npx expo start
-```
-
-### Environment Variables
-
-Create `.env` files in respective directories:
-
-**Backend (.env)**
-```env
-GOOGLE_API_KEY=your_gemini_api_key
-PINECONE_API_KEY=your_pinecone_key
-PINECONE_INDEX=guardian-angel-dev
-```
-
-**Web Frontend (.env.local)**
-```env
-NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_domain
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-```
-
-**Mobile App (config)**
-```typescript
-// Update src/config/index.ts
-const LOCAL_IP = 'your_local_ip';
 ```
 
 ---
 
-## 📚 API Documentation
+## ⚙️ Environment Configuration
 
-### Django API Endpoints (Port 8000)
+### Backend API Configuration
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/health` | GET | Health check |
-| `/api/adk/chat` | POST | AI chat interaction |
-| `/api/adk/chat/history` | GET | Chat history |
-| `/api/incidents` | GET/POST | Incident management |
-| `/api/reports` | GET/POST | Report generation |
-| `/api/alerts` | GET | Alert notifications |
+Edit `src/config/index.ts`:
 
-### Flask Audio API Endpoints (Port 5001)
+```typescript
+// Find your computer's local IP address
+// macOS: ifconfig | grep "inet "
+// Windows: ipconfig
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/audio/health` | GET | Service health check |
-| `/api/audio/upload` | POST | Upload & analyze audio |
-| `/api/audio/analyze-text` | POST | Analyze text for triggers |
-| `/api/audio/emergency-alert` | POST | Create emergency alert |
+const LOCAL_IP = '192.168.1.3'; // Replace with your IP
+
+export const config = {
+  // Django API (main backend)
+  DJANGO_API_URL: `http://${LOCAL_IP}:8000`,
+  
+  // Flask API (audio processing)
+  FLASK_API_URL: `http://${LOCAL_IP}:5001`,
+};
+
+export default config;
+```
+
+### Important Notes
+
+1. **Physical Device**: Must use your computer's local IP (not localhost)
+2. **Same Network**: Device and computer must be on same WiFi
+3. **Firewall**: Ensure ports 8000 and 5001 are accessible
+
+---
+
+## 🏃 Running the Application
+
+### Development Mode
+
+```bash
+# Start Expo development server
+npx expo start
+
+# Specific platform
+npx expo start --ios
+npx expo start --android
+npx expo start --web
+```
+
+### Running on Device
+
+1. Install **Expo Go** from App Store / Play Store
+2. Scan QR code from terminal with Expo Go
+3. App will load on your device
+
+### Running on Emulator
+
+```bash
+# iOS Simulator (macOS only)
+npx expo start --ios
+
+# Android Emulator
+npx expo start --android
+```
+
+---
+
+## 📱 Screens
+
+### Home Screen (`HomeScreen.tsx`)
+Main dashboard with:
+- Wellness score card
+- Quick action buttons (Record, Health, Mood)
+- Recent activity timeline
+- Notification badges
+
+### Audio Recording Screen (`AudioRecordingScreen.tsx`)
+Core feature for bullying detection:
+- Large record button with visual feedback
+- Real-time audio visualization
+- Analysis results display:
+  - Transcription text
+  - Sentiment analysis (Positive/Neutral/Negative)
+  - Trigger words detected
+  - Confidence score
+  - Recommendations
+
+### Health Dashboard Screen (`HealthDashboardScreen.tsx`)
+Health metrics display:
+- Heart rate chart
+- Sleep quality metrics
+- Activity levels
+- Stress indicators
+
+### Mood Tracking Screen (`MoodTrackingScreen.tsx`)
+Mental wellness journaling:
+- Mood selector (emoji-based)
+- Journal entry field
+- Mood history graph
+- Trend insights
+
+### Settings Screen (`SettingsScreen.tsx`)
+App configuration:
+- Profile settings
+- Notification preferences
+- Privacy options
+- Backend connection status
+
+---
+
+## 🔧 Services
+
+### API Service (`src/services/apiService.ts`)
+
+Main service for backend communication:
+
+```typescript
+import { apiService } from './services/apiService';
+
+// Upload and analyze audio
+const result = await apiService.uploadAndAnalyzeAudio(
+  audioUri,
+  'recording.m4a'
+);
+
+// Get health analysis
+const health = await apiService.getHealthAnalysis(userId);
+
+// Log mood entry
+await apiService.logMood(userId, mood, notes);
+```
+
+### Audio Service (`src/services/audioService.ts`)
+
+Handles audio recording:
+
+```typescript
+import { audioService } from './services/audioService';
+
+// Start recording
+await audioService.startRecording();
+
+// Stop and get URI
+const uri = await audioService.stopRecording();
+
+// Get recording status
+const isRecording = audioService.isRecording();
+```
+
+---
+
+## 🎙️ Audio Recording Feature
+
+### How It Works
+
+1. **User taps Record** → Expo AV starts recording in m4a format
+2. **User stops** → Audio file saved locally
+3. **Upload** → File sent to Flask backend (port 5001)
+4. **Processing**:
+   - m4a converted to WAV (pydub + ffmpeg)
+   - Speech-to-text transcription (Google Speech Recognition)
+   - Trigger word detection
+   - Sentiment analysis
+5. **Results** → Displayed in app with recommendations
+
+### Analysis Response Format
+
+```typescript
+interface AnalysisResult {
+  transcription: string;
+  sentiment: 'positive' | 'neutral' | 'negative';
+  confidence: number;
+  triggerWords: string[];
+  recommendations: string[];
+  severity: 'low' | 'medium' | 'high';
+}
+```
+
+### Trigger Words
+
+The backend checks for bullying-related words including:
+- Harassment terms
+- Threatening language
+- Discriminatory words
+- Cyberbullying indicators
+
+---
+
+## 🔌 API Integration
+
+### Endpoints Used
+
+| Method | Endpoint | Service | Description |
+|--------|----------|---------|-------------|
+| POST | `/upload` | Flask:5001 | Upload audio file |
+| GET | `/analyze/{id}` | Flask:5001 | Get analysis results |
+| POST | `/api/chat/` | Django:8000 | AI chat message |
+| GET | `/api/health-analysis/` | Django:8000 | Health data |
+| POST | `/api/mood/` | Django:8000 | Log mood entry |
+
+### Request Examples
+
+```typescript
+// Upload audio
+const formData = new FormData();
+formData.append('audio', {
+  uri: audioUri,
+  type: 'audio/m4a',
+  name: 'recording.m4a',
+});
+
+const response = await axios.post(
+  `${FLASK_API_URL}/upload`,
+  formData,
+  { headers: { 'Content-Type': 'multipart/form-data' } }
+);
+```
 
 ---
 
 ## 📸 Screenshots
 
-### Mobile App
+### Home Screen
+<img src="docs/screenshots/mobile-home.png" alt="Home Screen" width="300"/>
 
-| Dashboard | Audio Recording | Analysis Results |
-|-----------|-----------------|------------------|
-| ![Dashboard](docs/screenshots/mobile-dashboard.png) | ![Recording](docs/screenshots/mobile-recording.png) | ![Analysis](docs/screenshots/mobile-analysis.png) |
+*Main dashboard with wellness overview*
 
-### Web Dashboard
+### Audio Recording
+<img src="docs/screenshots/mobile-recording.png" alt="Recording Screen" width="300"/>
 
-| Admin Dashboard | Incident Reports | Analytics |
-|-----------------|------------------|-----------|
-| ![Admin](docs/screenshots/web-dashboard.png) | ![Reports](docs/screenshots/web-reports.png) | ![Analytics](docs/screenshots/web-analytics.png) |
+*Audio recording interface with analysis results*
+
+### Health Dashboard
+<img src="docs/screenshots/mobile-health.png" alt="Health Dashboard" width="300"/>
+
+*Health metrics and trends*
+
+### Mood Tracking
+<img src="docs/screenshots/mobile-mood.png" alt="Mood Tracking" width="300"/>
+
+*Mood journal and history*
 
 ---
 
-## 🔧 Configuration
+## 🐛 Troubleshooting
 
-### Trigger Words
+### Common Issues
 
-The system uses configurable trigger words for detection. Edit `trigger_words.json`:
+**"Network request failed"**
+- Check that backend services are running
+- Verify IP address in config matches your computer
+- Ensure device and computer are on same WiFi network
 
-```json
-{
-  "bullying_triggers": ["stupid", "idiot", "loser", "hate you"],
-  "severe_triggers": ["kill yourself", "die", "suicide"],
-  "depression_triggers": ["hopeless", "depressed", "worthless"],
-  "anxiety_triggers": ["anxious", "worried", "panic", "scared"]
-}
+**"Audio could not be read"**
+- Ensure ffmpeg is installed on backend server
+- Check file permissions on uploads folder
+
+**"Recording failed"**
+- Grant microphone permissions in device settings
+- Check Expo AV is properly installed
+
+### Debug Mode
+
+```bash
+# Enable verbose logging
+npx expo start --dev-client
+
+# Check Metro bundler logs
+npx expo start --clear
 ```
 
-### Severity Levels
+---
 
-| Level | Score Range | Action |
-|-------|-------------|--------|
-| Low | 1-3 | Log & Monitor |
-| Medium | 4-6 | Alert Counselor |
-| High | 7-8 | Immediate Notification |
-| Critical | 9-10 | Emergency Protocol |
+## 🔗 Related Branches
+
+- **`main`** - Backend services (Django + Flask)
+- **`web-frontend`** - Next.js web application
+- **`docs`** - Documentation and assets
 
 ---
 
-## 👥 Team
+## 📝 License
 
-**Smart India Hackathon 2025**
-
-| Role | Name |
-|------|------|
-| Team Lead | [Your Name] |
-| Backend Developer | [Name] |
-| Frontend Developer | [Name] |
-| Mobile Developer | [Name] |
-| AI/ML Engineer | [Name] |
-| UI/UX Designer | [Name] |
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- Smart India Hackathon 2025 organizers
-- Google for ADK and Gemini API
-- Pinecone for vector database
-- Firebase for authentication services
+This project is part of SIH 2025 submission.
 
 ---
 
 <div align="center">
-
-**Made with ❤️ for Student Mental Health**
-
-[Report Bug](https://github.com/chiraghontec/GuardianAngel-DMHPSS/issues) · [Request Feature](https://github.com/chiraghontec/GuardianAngel-DMHPSS/issues)
-
+  <p>Built with ❤️ for student mental health support</p>
+  <p>
+    <a href="https://github.com/chiraghontec/GuardianAngel-DMHPSS">Main Repository</a> •
+    <a href="https://github.com/chiraghontec/GuardianAngel-DMHPSS/tree/main">Backend</a> •
+    <a href="https://github.com/chiraghontec/GuardianAngel-DMHPSS/tree/web-frontend">Web App</a>
+  </p>
 </div>
