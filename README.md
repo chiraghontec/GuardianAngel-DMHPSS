@@ -1,347 +1,333 @@
 # 🛡️ GuardianAngel - DMHPSS
 
-## Digital Mental Health and Psychological Support System for Students in Higher Education
-
-[![SIH 2025](https://img.shields.io/badge/SIH-2025-blue.svg)](https://www.sih.gov.in/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://python.org)
-[![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB.svg)](https://reactnative.dev)
-[![Next.js](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org)
+<div align="center">
+  <img src="docs/architecture-diagram.png" alt="GuardianAngel Architecture" width="800"/>
+  
+  ### Digital Mental Health and Psychological Support System for Students
+  
+  [![SIH 2025](https://img.shields.io/badge/SIH-2025-blue.svg)](https://sih.gov.in)
+  [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+  [![React Native](https://img.shields.io/badge/React_Native-0.81.5-61DAFB.svg)](https://reactnative.dev)
+  [![Next.js](https://img.shields.io/badge/Next.js-15.2.3-black.svg)](https://nextjs.org)
+  [![Django](https://img.shields.io/badge/Django-5.x-092E20.svg)](https://djangoproject.com)
+  
+  **An AI-powered platform for early detection and intervention of mental health challenges in higher education**
+</div>
 
 ---
 
 ## 📋 Table of Contents
 
-- [Overview](#-overview)
-- [Problem Statement](#-problem-statement)
-- [Solution](#-solution)
-- [Architecture](#-architecture)
-- [Technology Stack](#-technology-stack)
-- [Features](#-features)
-- [Repository Structure](#-repository-structure)
-- [Getting Started](#-getting-started)
-- [API Documentation](#-api-documentation)
-- [Screenshots](#-screenshots)
-- [Team](#-team)
-- [License](#-license)
+- [Problem Statement](#problem-statement)
+- [Solution Overview](#solution-overview)
+- [Key Features](#key-features)
+- [Architecture](#architecture)
+- [Tech Stack](#tech-stack)
+- [Repository Structure](#repository-structure)
+- [Quick Start](#quick-start)
+- [Branch Guide](#branch-guide)
+- [API Documentation](#api-documentation)
+- [Screenshots](#screenshots)
+- [Team](#team)
+- [License](#license)
 
 ---
 
-## 🎯 Overview
+## 🎯 Problem Statement
 
-**GuardianAngel** is a comprehensive Digital Mental Health and Psychological Support System designed specifically for students in higher education institutions. The platform leverages AI-powered early detection and intervention mechanisms to address rising mental health challenges including stress, anxiety, bullying, and burnout among college students.
+Mental health challenges among students in higher education are on the rise:
 
-### Key Objectives
+- **Stress & Anxiety**: Academic pressure, career concerns, and social challenges
+- **Bullying & Harassment**: Including cyberbullying across digital platforms
+- **Lack of Support**: Stigma prevents students from seeking help
+- **Limited Intervention**: Institutions lack tools for early detection
 
-1. **Early Detection**: AI-powered analysis of audio conversations and health data to identify potential mental health concerns
-2. **Real-time Intervention**: Immediate alerts and recommendations when concerning patterns are detected
-3. **Stigma-free Support**: Anonymous, accessible mental health support through mobile and web platforms
-4. **Institutional Integration**: Dashboards and reports for counselors, parents, and administrators
-
----
-
-## 🔴 Problem Statement
-
-Mental health challenges among students in higher education are at an all-time high:
-
-- **📈 Rising Issues**: Stress, anxiety, depression, bullying, and academic burnout
-- **🚫 Lack of Intervention**: No structured, stigma-free mental health support in most colleges
-- **⏰ Late Detection**: Mental health issues often go unnoticed until they become severe
-- **🔒 Privacy Concerns**: Students hesitate to seek help due to stigma and privacy fears
+**GuardianAngel addresses these challenges through AI-powered detection and support.**
 
 ---
 
-## ✅ Solution
+## 💡 Solution Overview
 
-GuardianAngel provides a multi-layered approach to student mental health:
+GuardianAngel is a comprehensive mental health support platform that:
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    GUARDIAN ANGEL ECOSYSTEM                      │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  📱 Mobile App          🌐 Web Dashboard         🤖 AI Agent     │
-│  ─────────────          ───────────────          ──────────      │
-│  • Audio Recording      • Admin Dashboard        • Google ADK    │
-│  • Health Tracking      • Incident Reports       • NLP Analysis  │
-│  • Real-time Alerts     • Student Analytics      • Trigger Word  │
-│  • Chat Support         • Counselor Portal         Detection     │
-│                                                                  │
-├─────────────────────────────────────────────────────────────────┤
-│                         BACKEND SERVICES                         │
-│  ─────────────────────────────────────────────────────────────  │
-│  Django API (Port 8000)  │  Flask Audio API (Port 5001)         │
-│  • RESTful Endpoints     │  • Audio Processing                   │
-│  • ADK Agent Integration │  • Speech-to-Text                     │
-│  • Data Management       │  • Bullying Detection                 │
-└─────────────────────────────────────────────────────────────────┘
-```
+1. **🎙️ Detects Bullying** - Real-time audio analysis with trigger word detection
+2. **📊 Monitors Health** - Integration with wearables for stress indicators
+3. **💬 Provides Support** - AI-powered chat for immediate assistance
+4. **📝 Generates Reports** - Incident reports for counselors and parents
+5. **🔒 Ensures Privacy** - Anonymous insights with data protection
+
+---
+
+## ✨ Key Features
+
+### For Students
+| Feature | Description |
+|---------|-------------|
+| 🎙️ **Audio Recording** | Record conversations with automatic bullying detection |
+| 📱 **Mobile App** | Always-accessible support on iOS and Android |
+| 💬 **AI Chat** | 24/7 supportive conversations with Guardian AI |
+| 😊 **Mood Tracking** | Daily check-ins with trend visualization |
+| 🆘 **Emergency Help** | One-tap access to crisis resources |
+
+### For Counselors & Institutions
+| Feature | Description |
+|---------|-------------|
+| 📊 **Dashboard** | Real-time overview of student wellness |
+| 🚨 **Alert System** | Automatic notifications for incidents |
+| 📈 **Analytics** | Trends and patterns across student body |
+| 📝 **Reports** | Detailed incident reports with recommendations |
+| 🔐 **Privacy Controls** | Role-based access to sensitive data |
 
 ---
 
 ## 🏗️ Architecture
 
-### System Architecture Diagram
-
 ```
-                                    ┌──────────────────┐
-                                    │   Firebase Auth  │
-                                    │   & Firestore    │
-                                    └────────┬─────────┘
-                                             │
-┌─────────────┐    ┌─────────────┐    ┌─────┴─────┐    ┌─────────────┐
-│   Mobile    │───▶│   Django    │───▶│  Pinecone │◀───│  Google ADK │
-│    App      │    │   Backend   │    │  Vector   │    │  AI Agent   │
-│  (Expo/RN)  │    │  (Port 8000)│    │    DB     │    │             │
-└─────────────┘    └──────┬──────┘    └───────────┘    └─────────────┘
-                          │
-┌─────────────┐    ┌──────┴──────┐
-│    Web      │───▶│   Flask     │
-│  Frontend   │    │  Audio API  │
-│  (Next.js)  │    │ (Port 5001) │
-└─────────────┘    └─────────────┘
+┌─────────────────────────────────────────────────────────────────────┐
+│                          CLIENT LAYER                                │
+├──────────────────────────────┬──────────────────────────────────────┤
+│      📱 Mobile App           │         🌐 Web Dashboard              │
+│   (React Native + Expo)      │       (Next.js 15 + React)           │
+│   - Audio Recording          │       - Admin Dashboard               │
+│   - Health Tracking          │       - Incident Management           │
+│   - Mood Journaling          │       - Health Analytics              │
+└──────────────────────────────┴──────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                          API LAYER                                   │
+├──────────────────────────────┬──────────────────────────────────────┤
+│      🐍 Django API           │         🧪 Flask Audio API            │
+│   (Port 8000)                │       (Port 5001)                     │
+│   - Authentication           │       - Audio Upload                  │
+│   - Chat API                 │       - Speech-to-Text                │
+│   - Health Analysis          │       - Trigger Detection             │
+│   - Incident Management      │       - Sentiment Analysis            │
+└──────────────────────────────┴──────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                          AI/ML LAYER                                 │
+├──────────────────────────────┬──────────────────────────────────────┤
+│    🤖 Google ADK Agent       │         🧠 Analysis Engine            │
+│   - Conversational AI        │       - NLP Processing                │
+│   - Context Management       │       - Sentiment Classification      │
+│   - Report Generation        │       - Pattern Recognition           │
+└──────────────────────────────┴──────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                          DATA LAYER                                  │
+├────────────────┬───────────────────┬────────────────────────────────┤
+│   🔥 Firebase  │   🌲 Pinecone     │        📁 Local Storage        │
+│   - Auth       │   - Vector DB     │        - Audio Files           │
+│   - Firestore  │   - Similarity    │        - Reports               │
+│   - Storage    │   - Embeddings    │        - Processed Data        │
+└────────────────┴───────────────────┴────────────────────────────────┘
 ```
-
-### Data Flow
-
-1. **Audio Capture** → Mobile app records audio when trigger words detected
-2. **Transcription** → Audio converted to text using Google Speech Recognition
-3. **Analysis** → AI agent analyzes text for bullying/mental health indicators
-4. **Vectorization** → Data stored in Pinecone for pattern detection
-5. **Alert Generation** → Real-time alerts sent to relevant stakeholders
-6. **Report Generation** → Comprehensive incident reports for follow-up
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠️ Tech Stack
+
+### Frontend
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **React Native** | 0.81.5 | Mobile app framework |
+| **Expo** | ~53.0.0 | Development platform |
+| **Next.js** | 15.2.3 | Web dashboard framework |
+| **TypeScript** | 5.x | Type safety |
+| **Tailwind CSS** | 3.4.17 | Styling |
+| **ShadcnUI** | Latest | UI components |
 
 ### Backend
-
-| Technology | Purpose | Version |
+| Technology | Version | Purpose |
 |------------|---------|---------|
-| **Python** | Primary backend language | 3.12+ |
-| **Django** | Web framework | 5.x |
-| **Django-Ninja** | Fast API endpoints | Latest |
-| **Flask** | Audio processing microservice | 3.x |
-| **Google ADK** | AI Agent Development Kit | 1.19.0 |
-| **SpeechRecognition** | Audio transcription | 3.14+ |
-| **Pydub** | Audio format conversion | 0.25+ |
-| **FFmpeg** | Media processing | 8.x |
+| **Django** | 5.x | Main API framework |
+| **Django-Ninja** | Latest | Fast API endpoints |
+| **Flask** | 3.x | Audio processing API |
+| **Python** | 3.11+ | Backend language |
 
-### Frontend - Web
-
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| **Next.js** | React framework | 15.2.3 |
-| **TypeScript** | Type-safe JavaScript | 5.x |
-| **Tailwind CSS** | Utility-first CSS | 3.x |
-| **Shadcn/UI** | Component library | Latest |
-| **Firebase** | Authentication | 11.x |
-
-### Frontend - Mobile
-
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| **React Native** | Mobile framework | 0.81.5 |
-| **Expo** | Development platform | SDK 53 |
-| **TypeScript** | Type-safe JavaScript | 5.x |
-| **Expo AV** | Audio recording | Latest |
-
-### Data & AI
-
+### AI/ML
 | Technology | Purpose |
 |------------|---------|
-| **Pinecone** | Vector database for embeddings |
-| **Firebase/Firestore** | Structured data storage |
-| **Google Gemini** | LLM for analysis |
-| **Google ADK** | Agent orchestration |
+| **Google ADK** | Agent Development Kit |
+| **SpeechRecognition** | Audio transcription |
+| **pydub + ffmpeg** | Audio processing |
+| **Gemini** | LLM for chat |
+
+### Data
+| Technology | Purpose |
+|------------|---------|
+| **Firebase** | Auth, Firestore, Storage |
+| **Pinecone** | Vector database |
+| **SQLite** | Local development DB |
 
 ---
 
-## ✨ Features
+## 📂 Repository Structure
 
-### 🎤 Audio Analysis & Bullying Detection
-
-- Real-time audio recording with trigger word detection
-- Speech-to-text transcription using Google Speech Recognition
-- AI-powered sentiment and bullying analysis
-- Automatic incident report generation
-
-### 📊 Health Data Integration
-
-- Samsung Health CSV data import and analysis
-- Mental health pattern detection from biometric data
-- Sleep, heart rate, and activity correlation
-- Anomaly detection for early intervention
-
-### 💬 AI Chat Support
-
-- Google ADK-powered conversational AI
-- Mental health-focused responses
-- Resource recommendations
-- Crisis intervention protocols
-
-### 📈 Dashboard & Analytics
-
-- Real-time incident monitoring
-- Student wellness trends
-- Institutional analytics
-- Counselor workload management
-
-### 🔔 Alert System
-
-- Multi-tier severity levels (Low, Medium, High, Critical)
-- Push notifications to relevant stakeholders
-- Escalation protocols for emergencies
-- Anonymous reporting options
-
----
-
-## 📁 Repository Structure
-
-This repository is organized into multiple branches for different components:
+This repository uses a **branch-based organization**:
 
 ```
 GuardianAngel-DMHPSS/
 │
-├── main                    # Backend (Django + Flask) + Documentation
+├── main                    # 🐍 Backend Services (Django + Flask)
 │   ├── backend/
-│   │   ├── api/           # Django API endpoints
-│   │   ├── ai_agent/      # Google ADK agent
-│   │   ├── audio_api.py   # Flask audio service
-│   │   └── ...
-│   ├── docs/              # Documentation
-│   └── README.md          # This file
+│   │   ├── ai_agent/       # Google ADK agent
+│   │   ├── api/            # Django REST APIs
+│   │   ├── guardian_angel/ # Django settings
+│   │   └── audio_api.py    # Flask audio API
+│   └── docs/
 │
-├── web-frontend           # Next.js Web Application
+├── web-frontend            # 🌐 Next.js Web Application
 │   ├── src/
-│   │   ├── app/          # Next.js app router
-│   │   ├── components/   # React components
-│   │   └── lib/          # Utilities
-│   └── README.md         # Web-specific docs
+│   │   ├── app/            # Next.js App Router
+│   │   ├── components/     # React components
+│   │   └── lib/            # Utilities
+│   └── package.json
 │
-└── mobile-app             # React Native Mobile App
+└── mobile-app              # 📱 React Native Application
     ├── src/
-    │   ├── screens/      # App screens
-    │   ├── services/     # API services
-    │   └── components/   # RN components
-    └── README.md         # Mobile-specific docs
+    │   ├── screens/        # App screens
+    │   ├── services/       # API services
+    │   └── config/         # Configuration
+    ├── App.tsx
+    └── package.json
 ```
-
-### Branch Overview
-
-| Branch | Description | Status |
-|--------|-------------|--------|
-| `main` | Backend services + Documentation | ✅ Active |
-| `web-frontend` | Next.js web application | ✅ Active |
-| `mobile-app` | React Native mobile app | ✅ Active |
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
 ### Prerequisites
 
-- Python 3.12+
-- Node.js 20.x+
-- FFmpeg (for audio processing)
-- Git
+- **Node.js** 20.x or higher
+- **Python** 3.11+
+- **ffmpeg** (for audio processing)
+- **Firebase** project configured
+- **Pinecone** account (optional)
 
-### Quick Start
-
-#### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/chiraghontec/GuardianAngel-DMHPSS.git
 cd GuardianAngel-DMHPSS
 ```
 
-#### 2. Backend Setup
+### 2. Start Backend Services
 
 ```bash
-# Install Python dependencies
-pip install -r requirements.txt
+# Stay on main branch
+git checkout main
 
-# Start Django server
-python manage.py runserver 0.0.0.0:8000
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# In another terminal, start Flask audio API
-python audio_api.py
+# Install dependencies
+pip install -r backend/requirements.txt
+
+# Start Django API (Terminal 1)
+cd backend
+python manage.py runserver 8000
+
+# Start Flask Audio API (Terminal 2)
+python audio_api.py  # Runs on port 5001
 ```
 
-#### 3. Web Frontend Setup
+### 3. Start Web Frontend
 
 ```bash
-# Switch to web branch
+# Switch to web-frontend branch
 git checkout web-frontend
 
 # Install dependencies
 npm install
 
+# Create .env.local (see .env.example)
+cp .env.example .env.local
+
 # Start development server
-npm run dev
+npm run dev  # Runs on port 3000
 ```
 
-#### 4. Mobile App Setup
+### 4. Start Mobile App
 
 ```bash
-# Switch to mobile branch
+# Switch to mobile-app branch
 git checkout mobile-app
 
 # Install dependencies
 npm install
 
+# Configure backend IP in src/config/index.ts
+# Use your computer's local IP address
+
 # Start Expo
 npx expo start
 ```
 
-### Environment Variables
+---
 
-Create `.env` files in respective directories:
+## 🌿 Branch Guide
 
-**Backend (.env)**
-```env
-GOOGLE_API_KEY=your_gemini_api_key
-PINECONE_API_KEY=your_pinecone_key
-PINECONE_INDEX=guardian-angel-dev
-```
+| Branch | Content | Port | Command |
+|--------|---------|------|---------|
+| **`main`** | Backend (Django + Flask) | 8000, 5001 | `git checkout main` |
+| **`web-frontend`** | Next.js Web App | 3000 | `git checkout web-frontend` |
+| **`mobile-app`** | React Native App | 8081 | `git checkout mobile-app` |
 
-**Web Frontend (.env.local)**
-```env
-NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_domain
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-```
+### Switching Branches
 
-**Mobile App (config)**
-```typescript
-// Update src/config/index.ts
-const LOCAL_IP = 'your_local_ip';
+```bash
+# To work on backend
+git checkout main
+
+# To work on web dashboard
+git checkout web-frontend
+
+# To work on mobile app
+git checkout mobile-app
 ```
 
 ---
 
-## 📚 API Documentation
+## 📡 API Documentation
 
-### Django API Endpoints (Port 8000)
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/health` | GET | Health check |
-| `/api/adk/chat` | POST | AI chat interaction |
-| `/api/adk/chat/history` | GET | Chat history |
-| `/api/incidents` | GET/POST | Incident management |
-| `/api/reports` | GET/POST | Report generation |
-| `/api/alerts` | GET | Alert notifications |
-
-### Flask Audio API Endpoints (Port 5001)
+### Django API (Port 8000)
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/audio/health` | GET | Service health check |
-| `/api/audio/upload` | POST | Upload & analyze audio |
-| `/api/audio/analyze-text` | POST | Analyze text for triggers |
-| `/api/audio/emergency-alert` | POST | Create emergency alert |
+| `/api/chat/` | POST | Send message to AI |
+| `/api/health-analysis/` | GET | Get health insights |
+| `/api/incidents/` | GET/POST | Manage incidents |
+| `/api/reports/` | GET | Get generated reports |
+| `/api/adk/query` | POST | Query ADK agent |
+
+### Flask Audio API (Port 5001)
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/upload` | POST | Upload audio file |
+| `/analyze/<id>` | GET | Get analysis results |
+| `/health` | GET | API health check |
+
+### Example: Upload Audio
+
+```bash
+curl -X POST http://localhost:5001/upload \
+  -F "audio=@recording.m4a" \
+  -H "Content-Type: multipart/form-data"
+```
+
+### Example: Chat with AI
+
+```bash
+curl -X POST http://localhost:8000/api/chat/ \
+  -H "Content-Type: application/json" \
+  -d '{"user_id": "user123", "message": "I feel stressed today"}'
+```
 
 ---
 
@@ -349,78 +335,87 @@ const LOCAL_IP = 'your_local_ip';
 
 ### Mobile App
 
-| Dashboard | Audio Recording | Analysis Results |
-|-----------|-----------------|------------------|
-| ![Dashboard](docs/screenshots/mobile-dashboard.png) | ![Recording](docs/screenshots/mobile-recording.png) | ![Analysis](docs/screenshots/mobile-analysis.png) |
+<div align="center">
+  <img src="docs/screenshots/mobile-home.png" alt="Home Screen" width="250"/>
+  <img src="docs/screenshots/mobile-recording.png" alt="Recording" width="250"/>
+  <img src="docs/screenshots/mobile-health.png" alt="Health" width="250"/>
+</div>
 
 ### Web Dashboard
 
-| Admin Dashboard | Incident Reports | Analytics |
-|-----------------|------------------|-----------|
-| ![Admin](docs/screenshots/web-dashboard.png) | ![Reports](docs/screenshots/web-reports.png) | ![Analytics](docs/screenshots/web-analytics.png) |
+<div align="center">
+  <img src="docs/screenshots/web-dashboard.png" alt="Dashboard" width="800"/>
+</div>
+
+<div align="center">
+  <img src="docs/screenshots/web-chat.png" alt="Chat" width="400"/>
+  <img src="docs/screenshots/web-incidents.png" alt="Incidents" width="400"/>
+</div>
 
 ---
 
 ## 🔧 Configuration
 
-### Trigger Words
+### Environment Variables
 
-The system uses configurable trigger words for detection. Edit `trigger_words.json`:
+#### Backend (.env)
+```env
+# Firebase
+FIREBASE_PROJECT_ID=your_project_id
+FIREBASE_PRIVATE_KEY=your_private_key
 
-```json
-{
-  "bullying_triggers": ["stupid", "idiot", "loser", "hate you"],
-  "severe_triggers": ["kill yourself", "die", "suicide"],
-  "depression_triggers": ["hopeless", "depressed", "worthless"],
-  "anxiety_triggers": ["anxious", "worried", "panic", "scared"]
-}
+# Pinecone
+PINECONE_API_KEY=your_pinecone_key
+PINECONE_INDEX=guardian-angel-dev
+
+# Google AI
+GOOGLE_API_KEY=your_google_api_key
 ```
 
-### Severity Levels
+#### Web Frontend (.env.local)
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_DJANGO_API_URL=http://localhost:8000
+NEXT_PUBLIC_FLASK_API_URL=http://localhost:5001
+```
 
-| Level | Score Range | Action |
-|-------|-------------|--------|
-| Low | 1-3 | Log & Monitor |
-| Medium | 4-6 | Alert Counselor |
-| High | 7-8 | Immediate Notification |
-| Critical | 9-10 | Emergency Protocol |
+#### Mobile App (src/config/index.ts)
+```typescript
+const LOCAL_IP = '192.168.1.3'; // Your computer's IP
+export const config = {
+  DJANGO_API_URL: `http://${LOCAL_IP}:8000`,
+  FLASK_API_URL: `http://${LOCAL_IP}:5001`,
+};
+```
 
 ---
 
 ## 👥 Team
 
-**Smart India Hackathon 2025**
-
-| Role | Name |
-|------|------|
-| Team Lead | [Your Name] |
-| Backend Developer | [Name] |
-| Frontend Developer | [Name] |
-| Mobile Developer | [Name] |
-| AI/ML Engineer | [Name] |
-| UI/UX Designer | [Name] |
+| Role | Responsibility |
+|------|----------------|
+| **Full Stack Developer** | Frontend & Backend integration |
+| **AI/ML Engineer** | Agent development & NLP |
+| **Mobile Developer** | React Native app |
+| **UI/UX Designer** | User experience design |
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- Smart India Hackathon 2025 organizers
-- Google for ADK and Gemini API
-- Pinecone for vector database
-- Firebase for authentication services
+This project is developed for **Smart India Hackathon 2025**.
 
 ---
 
 <div align="center">
-
-**Made with ❤️ for Student Mental Health**
-
-[Report Bug](https://github.com/chiraghontec/GuardianAngel-DMHPSS/issues) · [Request Feature](https://github.com/chiraghontec/GuardianAngel-DMHPSS/issues)
-
+  <h3>🌟 Built with ❤️ for Student Mental Health 🌟</h3>
+  
+  <p>
+    <a href="https://github.com/chiraghontec/GuardianAngel-DMHPSS/tree/main">Backend</a> •
+    <a href="https://github.com/chiraghontec/GuardianAngel-DMHPSS/tree/web-frontend">Web App</a> •
+    <a href="https://github.com/chiraghontec/GuardianAngel-DMHPSS/tree/mobile-app">Mobile App</a>
+  </p>
+  
+  <p>⭐ Star this repo if you find it helpful!</p>
 </div>
